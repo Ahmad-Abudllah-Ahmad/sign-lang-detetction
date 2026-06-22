@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Background Image */
+body {
+    height: 100vh;
+    background: url("bg.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Dark overlay for readability */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.4)
+    );
+    z-index: 1;
+}
+
+/* Center container */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Glassmorphism card */
+.glass-card {
+    width: 460px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Title */
+.glass-card h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Subtitle */
+.subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Button common */
+.btn {
+    text-decoration: none;
+    padding: 16px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: all 0.35s ease;
+}
+
+/* Button small text */
+.btn span {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Upload button */
+.upload {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+.upload:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 114, 255, 0.5);
+}
+
+/* Camera button */
+.camera {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #333;
+}
+
+.camera:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(255, 210, 0, 0.6);
+}
+
+/* Footer */
+.footer-text {
+    margin-top: 30px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Upload Page Specific */
+.upload-card {
+    width: 480px;
+}
+
+/* Upload form */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Custom file input */
+.file-input {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.file-input:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.file-input input {
+    display: none;
+}
+
+/* Result box */
+.result-box {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    animation: fadeIn 0.8s ease;
+}
+
+.result-box h3 {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.prediction {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffd200;
+}
+
+/* Back link */
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #fff;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+.back-link:hover {
+    opacity: 1;
+}
+/* Camera Page Specific */
+.camera-card {
+    width: 720px;
+}
+
+/* Camera frame */
+.camera-box {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.camera-box img {
+    width: 100%;
+    border-radius: 10px;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+}
+/* Exit / Back Button */
+.exit-btn {
+    margin-top: 25px;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.exit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 75, 43, 0.6);
+}
+/* File name text */
+.file-name {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Image preview */
+.preview-box {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.preview-box img {
+    width: 100%;
+    border-radius: 10px;
+    max-height: 220px;
+    object-fit: contain;
+}

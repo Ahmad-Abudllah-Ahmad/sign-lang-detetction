@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Image | Sign Language Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="glass-card upload-card">
+
+        <h1>Upload Sign Image</h1>
+        <p class="subtitle">
+            Upload an image containing a hand sign
+            and let the AI recognize it
+        </p>
+
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <label class="file-input">
+                📁 Choose Image
+                <input type="file" name="image" accept="image/*"
+                       onchange="previewImage(event)" required>
+            </label>
+
+            <!-- Selected file name -->
+            <p id="file-name" class="file-name">No file selected</p>
+
+            <!-- Image preview -->
+            <div class="preview-box" id="preview-box">
+                <img id="preview-img" alt="Image Preview">
+            </div>
+
+            <button type="submit" class="btn upload">
+                🔍 Predict Sign
+            </button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-box">
+            <h3>Detected Sign</h3>
+            <p class="prediction">{{ prediction }}</p>
+        </div>
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+</div>
+
+<!-- JavaScript for preview -->
+<script>
+function previewImage(event) {
+    const file = event.target.files[0];
+    const fileName = document.getElementById("file-name");
+    const previewImg = document.getElementById("preview-img");
+    const previewBox = document.getElementById("preview-box");
+
+    if (file) {
+        fileName.textContent = "Selected: " + file.name;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+            previewImg.src = reader.result;
+            previewBox.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
+
+</body>
+</html>

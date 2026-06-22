@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Camera | Sign Language Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="glass-card camera-card">
+
+        <h1>Live Sign Detection</h1>
+        <p class="subtitle">
+            Show hand signs in front of the camera
+            and get real-time recognition
+        </p>
+
+        <div class="camera-box" style="display: flex; flex-direction: column; align-items: center;">
+            <video id="videoElement" autoplay playsinline style="display:none;"></video>
+            <canvas id="canvasElement" style="display:none;"></canvas>
+            <img id="processedImage" alt="Live Camera Feed" style="max-width: 100%; border-radius: 8px;">
+            <h2 id="predictionText" style="margin-top: 15px; color: #fff;">Requesting camera access...</h2>
+        </div>
+
+        <script>
+            const video = document.getElementById('videoElement');
+            const canvas = document.getElementById('canvasElement');
+            const processedImage = document.getElementById('processedImage');
+            const predictionText = document.getElementById('predictionText');
+            const ctx = canvas.getContext('2d');
+
+            navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
+                .then(stream => {
+                    video.srcObject = stream;
+                })
+                .catch(err => {
+                    console.error("Camera error:", err);
+                    predictionText.innerText = "Error accessing camera. Please allow camera permissions in your browser.";
+                });
+
+            video.addEventListener('play', () => {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                predictionText.innerText = "Camera active. Detecting...";
+                requestAnimationFrame(processFrame);
+            });
+
+            let isProcessing = false;
+
+            async function processFrame() {
+                if (video.paused || video.ended) return;
+
+                if (!isProcessing) {
+                    isProcessing = true;
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    const dataURL = canvas.toDataURL('image/jpeg', 0.6); // slight compression for speed
+
+                    try {
+                        const response = await fetch('/process_frame', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ image: dataURL })
+                        });
+                        const result = await response.json();
+                        
+                        processedImage.src = result.image;
+                        if(result.label !== "No hand") {
+                            predictionText.innerText = "Prediction: " + result.label;
+                        } else {
+                            predictionText.innerText = "No hand detected";
+                        }
+                    } catch (err) {
+                        console.error("Error processing frame:", err);
+                    }
+                    isProcessing = false;
+                }
+
+                // Call next frame with a slight delay to avoid overwhelming the server
+                setTimeout(() => {
+                    requestAnimationFrame(processFrame);
+                }, 50);
+            }
+        </script>
+
+        <!-- EXIT / BACK BUTTON -->
+        <a href="/" class="btn exit-btn">
+            ⬅ Exit / Back to Home
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

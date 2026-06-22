@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+model/vit_asl_letters_numbers.pth
+config.bat
+node_modules
